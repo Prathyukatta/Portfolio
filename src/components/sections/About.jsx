@@ -1,109 +1,156 @@
+import { Layers, MonitorPlay, Sparkles, Tv, Wallet, Wifi } from "lucide-react";
+import photo from "./photo.png";
+import { MotionSection } from "../ui/MotionSection";
+import { SectionHeading } from "../ui/SectionHeading";
+import { TiltCard } from "../ui/TiltCard";
+import { domains, profile } from "../../data/resumeData";
+
+const domainIcons = {
+  "ISP Platforms": Wifi,
+  "Payments & FinTech": Wallet,
+  "IPTV & OTT": MonitorPlay,
+  "Cross-Platform TV": Tv,
+};
 
 export const About = () => {
-
-    const frontendskills = ["React", "HTML", "CSS", "JavaScript/TypeScript", "Bootstrap"];
-    const backendskills = ["Node.js", "Python", "AWS", "MongoDB", "SQL"];
-
-
-    return (
-    <section id="about" className="min-h-screen flex items-center justify-center py-20"
-    
+  return (
+    <section
+      id="about"
+      className="w-full py-24 sm:py-32 relative"
     >
-        <div className="max-w-3xl mx-auto px-4">
-            <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
-                About Me
-            </h2>
-            <div className="rounded-xl p-8 border-white/10 border hover:translate-y-1 transition-all">
-            <p className="text-gray-300 mb-6">
-                Passionate developer with expertise in building scalable web 
-                applications and creating innovative solutions.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
-                    <h3 className="text-xl font-bold mb-4">Frontend</h3>
-                    <div className="flex flex-wrap gap-2">
-                        {frontendskills.map((tech, key) => (
-                            <span 
-                            key={key}
-                            className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20
-                             hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition">
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
+        <MotionSection>
+          <SectionHeading
+            kicker="01 · About Me"
+            title="Engineering Real-World Production Platforms"
+            subtitle="Bridging full-stack web architecture, financial billing accuracy, cloud infrastructure, and cross-platform Smart TV delivery."
+            className="mb-12"
+          />
 
-                             {tech}
-                             </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-5 xl:col-span-4">
+              <TiltCard
+                glowColor="rgba(139, 92, 246, 0.22)"
+                className="glass-panel border border-white/15 p-6 sm:p-7 flex flex-col justify-between"
+              >
+                <div className="flex items-center gap-5 pb-6 border-b border-white/10">
+                  <div className="relative shrink-0">
+                    <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-sky-400 to-violet-500 opacity-70 blur-sm" />
+                    <img
+                      src={photo}
+                      alt={profile.name}
+                      className="relative w-24 h-24 rounded-2xl object-cover border border-white/25"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-display font-bold text-white">
+                      {profile.name}
+                    </h3>
+                    <p className="text-sm font-medium text-sky-400 mt-0.5">
+                      {profile.role}
+                    </p>
+                    <p className="text-xs font-mono-code text-slate-300 mt-1">
+                      {profile.location}
+                    </p>
+                  </div>
+                </div>
 
-                        
-                        ))}
-
+                <div className="grid grid-cols-2 gap-3 pt-6">
+                  {profile.highlights.map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-xl bg-[#03050c]/75 border border-white/10 p-3.5"
+                    >
+                      <p className="text-[10px] font-mono-code uppercase tracking-wider text-slate-400">
+                        {item.label}
+                      </p>
+                      <p className="text-xs sm:text-sm font-semibold text-white mt-1 leading-snug">
+                        {item.value}
+                      </p>
                     </div>
+                  ))}
                 </div>
-                <div className="rounded-xl p-6 hover:-translate-y-1 transition-all">
-                <h3 className="text-xl font-bold mb-4">Backend</h3>
-                <div className="flex flex-wrap gap-2">
-                        {backendskills.map((tech, key) => (
-                            <span 
-                            key={key}
-                            className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20
-                             hover:shadow-[0_2px_8px_rgba(59,130,2246.0.2)] transition">
 
-                             {tech}
-                             </span>
-                              ))}
-
-                             </div>
-                             
+                <div className="mt-5 rounded-xl bg-gradient-to-r from-blue-600/20 to-violet-600/20 border border-sky-400/25 px-4 py-3 flex items-center gap-3 text-xs text-slate-100">
+                  <Sparkles className="w-4 h-4 text-sky-400 shrink-0" />
+                  <span>
+                    Focused on reliable payment flows, clean REST APIs, and
+                    multi-device Smart TV deployment.
+                  </span>
                 </div>
-                    
-
-
+              </TiltCard>
             </div>
+
+            <div className="lg:col-span-7 xl:col-span-4 flex">
+              <div className="w-full rounded-2xl glass-panel border border-white/15 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <p className="font-mono-code text-xs uppercase tracking-widest text-violet-400 mb-3">
+                    Executive Summary
+                  </p>
+                  <p className="text-slate-100 text-base sm:text-[17px] leading-relaxed">
+                    {profile.summary}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3 pt-6 mt-6 border-t border-white/10">
+                  <div>
+                    <p className="text-xl sm:text-2xl font-display font-bold text-white">
+                      4+
+                    </p>
+                    <p className="text-[11px] font-mono-code text-slate-400 mt-0.5">
+                      Production Apps
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xl sm:text-2xl font-display font-bold text-sky-400">
+                      3 OS
+                    </p>
+                    <p className="text-[11px] font-mono-code text-slate-400 mt-0.5">
+                      Smart TV Builds
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xl sm:text-2xl font-display font-bold text-violet-400">
+                      8.0
+                    </p>
+                    <p className="text-[11px] font-mono-code text-slate-400 mt-0.5">
+                      B.Tech CGPA
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                <div className="p-6 rounded-xl border-white/10 border hover:-translate-y-1 transition-all">
-                <h3 className="text-xl font-bold mb-4">🎓 Education</h3>
-                <ul className="list-disc list-inside text-gray-300 space-y-2">
-                    <li>
-                        <strong>B.Tech in Computer Science and Engineering</strong> - Amrita Sai Institute of Science and Technology (2020 - 2024)
-                        <strong> CGPA:8.0 </strong>
 
-                    </li>
-                    <li>
-                        <strong>Board of Intermediate Education</strong> - Narayana Junior College (2018 - 2020)
-                        <strong> CGPA:9.2 </strong>
-
-                    </li>
-                    <li>
-                        <strong>High School</strong> - Nagarjuna High School (2017 - 2018)
-                        <strong> CGPA:9.5 </strong>
-
-                    </li>
-                    
-                </ul>
-                </div>
-                <div className="p-6 rounded-xl border-white/10 border hover:-translate-y-1 transition-all">
-                <h3 className="text-xl font-bold mb-4">💼 Work Experience</h3>
-                <div className="space-y-4 tect-gray-300">
+            <div className="lg:col-span-12 xl:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {domains.map((domain) => {
+                const Icon = domainIcons[domain.title] || Layers;
+                return (
+                  <TiltCard
+                    key={domain.title}
+                    maxTilt={7}
+                    glowColor="rgba(56, 189, 248, 0.18)"
+                    className="glass-panel border border-white/15 p-5 flex flex-col justify-between"
+                  >
                     <div>
-                        <h4 className="font-semibold"> Frontend Developer Intern at InboxTales (Sep'2024 -Mar'2025) </h4>
-                        <p> Built dynamic, responsive web applications using advanced Frontend technologies to deliver seamless and engaging user experiences.
-                        </p>
+                      <div className="flex items-center gap-3 mb-2.5">
+                        <div className="w-9 h-9 rounded-xl bg-blue-500/20 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <h4 className="font-display font-semibold text-white text-base">
+                          {domain.title}
+                        </h4>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        {domain.description}
+                      </p>
                     </div>
-                    <div>
-                        <h4 className="font-semibold">Python Intern at Brainovision Solutions (Jan'2024 -May'2024) </h4>
-                        <p> Developed backend scripts and automated tasks using Python, contributing to efficient data processing and streamlined workflows.
-                        </p>
-                    </div>
-                    <div>
-                        <h4 className="font-semibold"> Web Development at 1stop.ai (Jul'2024 -Nov'2024) </h4>
-                        <p> Designed and developed responsive web pages using HTML, CSS, JavaScript, and Bootstrap to enhance user engagement and site functionality.
-                        </p>
-                    </div>
-                </div>
-                </div>
+                  </TiltCard>
+                );
+              })}
             </div>
-            
-
-        </div>
-
+          </div>
+        </MotionSection>
+      </div>
     </section>
-);
-}
+  );
+};
