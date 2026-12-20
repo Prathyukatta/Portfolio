@@ -7,15 +7,12 @@ export default defineConfig({
   base: "/Portfolio/",
   plugins: [react(), tailwindcss()],
   build: {
-    chunkSizeWarningLimit: 900,
+    chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes("node_modules/three")) return "vendor-three";
-          if (id.includes("node_modules/@react-three")) return "vendor-r3f";
-          if (id.includes("node_modules/framer-motion")) return "vendor-motion";
-          if (id.includes("node_modules/gsap")) return "vendor-gsap";
-          if (id.includes("node_modules/react")) return "vendor-react";
+          if (id.includes("node_modules/three/")) return "vendor-three";
+          if (id.includes("node_modules/gsap/")) return "vendor-gsap";
         },
       },
     },
