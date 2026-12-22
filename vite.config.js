@@ -7,12 +7,11 @@ export default defineConfig({
   base: "/Portfolio/",
   plugins: [react(), tailwindcss()],
   build: {
-    chunkSizeWarningLimit: 1000,
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
         manualChunks(id) {
           if (id.includes("node_modules/three/")) return "vendor-three";
-          if (id.includes("node_modules/gsap/")) return "vendor-gsap";
         },
       },
     },

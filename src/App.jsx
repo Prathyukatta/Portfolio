@@ -1,10 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { MotionConfig } from "framer-motion";
-import { WorldCanvas } from "./components/three/WorldCanvas";
-import { LoadingCurtain } from "./components/ui/LoadingCurtain";
+import { useEffect, useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { MobileMenu } from "./components/MobileMenu";
-import { MouseSpotlight } from "./components/ui/MouseSpotlight";
 import { Home } from "./components/sections/Home";
 import { About } from "./components/sections/About";
 import { Skills } from "./components/sections/Skills";
@@ -29,7 +25,6 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const dragOffsetRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -40,7 +35,7 @@ function App() {
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.35 }
     );
 
     sectionIds.forEach((id) => {
@@ -52,45 +47,33 @@ function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen w-full bg-[#03050c] text-slate-100 relative">
-        <LoadingCurtain />
+    <div className="min-h-screen w-full bg-[#0b0f17] text-slate-100">
+      <Navbar
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
+        onOpenResume={() => setResumeOpen(true)}
+        activeSection={activeSection}
+      />
+      <MobileMenu
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
+        onOpenResume={() => setResumeOpen(true)}
+      />
 
-        {/* Persistent Full-Viewport GSAP ScrollTrigger 3D World */}
-        <WorldCanvas dragOffsetRef={dragOffsetRef} />
+      <main>
+        <Home onOpenResume={() => setResumeOpen(true)} />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Education />
+        <Contact />
+      </main>
 
-        <MouseSpotlight />
+      <Footer />
 
-        <Navbar
-          menuOpen={menuOpen}
-          setMenuOpen={setMenuOpen}
-          onOpenResume={() => setResumeOpen(true)}
-          activeSection={activeSection}
-        />
-        <MobileMenu
-          menuOpen={menuOpen}
-          setMenuOpen={setMenuOpen}
-          onOpenResume={() => setResumeOpen(true)}
-        />
-
-        <main className="relative z-10">
-          <Home
-            onOpenResume={() => setResumeOpen(true)}
-            dragOffsetRef={dragOffsetRef}
-          />
-          <About />
-          <Skills />
-          <Experience />
-          <Projects />
-          <Education />
-          <Contact />
-        </main>
-
-        <Footer />
-
-        <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
-      </div>
-    </MotionConfig>
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+    </div>
   );
 }
 

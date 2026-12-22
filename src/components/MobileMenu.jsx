@@ -13,20 +13,20 @@ const navItems = [
 export const MobileMenu = ({ menuOpen, setMenuOpen, onOpenResume }) => {
   return (
     <div
-      className={`fixed inset-0 z-50 bg-[#03050c]/95 backdrop-blur-2xl flex flex-col justify-between p-6 transition-all duration-300 ${
+      className={`fixed inset-0 z-50 bg-[#0b0f17] flex flex-col justify-between p-6 transition-opacity duration-200 ${
         menuOpen
           ? "opacity-100 pointer-events-auto"
           : "opacity-0 pointer-events-none"
       }`}
     >
       <div className="flex items-center justify-between">
-        <span className="font-mono-code text-xs uppercase tracking-widest text-sky-400">
-          Navigation
+        <span className="font-mono-code text-xs uppercase tracking-widest text-blue-400">
+          Menu
         </span>
         <button
           type="button"
           onClick={() => setMenuOpen(false)}
-          className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className="p-2 rounded-lg text-slate-300 hover:text-white transition-colors cursor-pointer"
           aria-label="Close Menu"
         >
           <X className="w-6 h-6" />
@@ -34,17 +34,14 @@ export const MobileMenu = ({ menuOpen, setMenuOpen, onOpenResume }) => {
       </div>
 
       <div className="flex flex-col gap-3">
-        {navItems.map((item, idx) => (
+        {navItems.map((item) => (
           <a
             key={item.href}
             href={item.href}
             onClick={() => setMenuOpen(false)}
-            className="flex items-center justify-between py-2.5 border-b border-white/10 text-xl font-display font-semibold text-slate-100 hover:text-sky-400 transition-colors"
+            className="py-2.5 border-b border-slate-800 text-xl font-semibold text-slate-100 hover:text-blue-400 transition-colors"
           >
-            <span>{item.label}</span>
-            <span className="font-mono-code text-xs text-slate-500">
-              0{idx + 1}
-            </span>
+            {item.label}
           </a>
         ))}
       </div>
@@ -55,7 +52,7 @@ export const MobileMenu = ({ menuOpen, setMenuOpen, onOpenResume }) => {
           setMenuOpen(false);
           onOpenResume();
         }}
-        className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white font-semibold text-sm shadow-lg shadow-blue-600/25 cursor-pointer"
+        className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm cursor-pointer"
       >
         <FileText className="w-4 h-4" />
         View Resume

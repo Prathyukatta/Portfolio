@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { motion } from "framer-motion";
 import { FileText, Menu } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 import { profile } from "../data/resumeData";
@@ -28,54 +27,46 @@ export const Navbar = ({
   }, [menuOpen]);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 glass-panel border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
-      <nav className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 h-16 flex items-center justify-between gap-4">
+    <header className="fixed top-0 inset-x-0 z-40 bg-[#0b0f17]/90 backdrop-blur-md border-b border-slate-800/80">
+      <nav className="w-full px-5 sm:px-8 lg:px-14 xl:px-20 h-16 flex items-center justify-between gap-4">
         <a
           href="#home"
-          className="font-mono-code text-base font-bold tracking-tight text-white flex items-center gap-3 group shrink-0"
+          className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white shrink-0"
         >
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500/25 via-sky-400/15 to-violet-500/25 border border-sky-400/35 text-sky-300 text-xs group-hover:border-violet-400/60 transition-colors">
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-500/30 font-mono-code text-xs text-blue-400">
             KP
           </span>
-          <span className="hidden sm:inline">
-            Prathyusha<span className="text-sky-400">.</span>
-            <span className="text-violet-400">dev</span>
+          <span>
+            Prathyusha<span className="text-blue-400">.dev</span>
           </span>
         </a>
 
-        <div className="hidden lg:flex items-center gap-1 bg-white/[0.03] p-1 rounded-xl border border-white/[0.07]">
+        <div className="hidden lg:flex items-center gap-7">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`relative px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                className={`text-sm font-medium transition-colors ${
                   isActive
-                    ? "text-white"
-                    : "text-slate-400 hover:text-slate-100"
+                    ? "text-blue-400"
+                    : "text-slate-300 hover:text-white"
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="activeNavPill"
-                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-lg bg-gradient-to-r from-blue-600/35 to-violet-600/35 border border-sky-400/30"
-                  />
-                )}
-                <span className="relative z-10">{item.label}</span>
+                {item.label}
               </a>
             );
           })}
         </div>
 
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+        <div className="hidden md:flex items-center gap-3 shrink-0">
           <a
             href={profile.links.github}
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors"
           >
             <GitHubIcon className="w-4 h-4" />
           </a>
@@ -84,14 +75,14 @@ export const Navbar = ({
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="p-2 rounded-xl text-slate-400 hover:text-sky-300 hover:bg-white/[0.06] transition-colors"
+            className="p-2 rounded-lg text-slate-400 hover:text-blue-400 hover:bg-slate-800/60 transition-colors"
           >
             <LinkedInIcon className="w-4 h-4" />
           </a>
           <button
             type="button"
             onClick={onOpenResume}
-            className="ml-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-lg shadow-blue-600/20 hover:shadow-violet-600/30 hover:opacity-95 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-colors cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5" />
             Resume
@@ -100,7 +91,7 @@ export const Navbar = ({
 
         <button
           type="button"
-          className="lg:hidden p-2 rounded-xl text-slate-200 hover:bg-white/[0.06] transition-colors cursor-pointer"
+          className="lg:hidden p-2 rounded-lg text-slate-200 hover:bg-slate-800/60 transition-colors cursor-pointer"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label="Open menu"
         >

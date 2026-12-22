@@ -7,10 +7,6 @@ import {
   Layout,
   Server,
 } from "lucide-react";
-import { MotionSection } from "../ui/MotionSection";
-import { SectionHeading } from "../ui/SectionHeading";
-import { TiltCard } from "../ui/TiltCard";
-import { Skills3DCanvas } from "../three/Skills3DCanvas";
 import { skillCategories } from "../../data/resumeData";
 
 const iconMap = {
@@ -22,111 +18,86 @@ const iconMap = {
   "Smart TV, DevOps & AI": Cpu,
 };
 
-const accentMap = {
-  blue: "from-blue-500/25 to-sky-500/10 border-blue-400/35 text-blue-300",
-  violet: "from-violet-500/25 to-purple-500/10 border-violet-400/35 text-violet-300",
-  cyan: "from-sky-500/25 to-cyan-500/10 border-sky-400/35 text-sky-300",
-  indigo: "from-indigo-500/25 to-blue-500/10 border-indigo-400/35 text-indigo-300",
-  sky: "from-cyan-500/25 to-blue-500/10 border-cyan-400/35 text-cyan-300",
-  purple: "from-purple-500/25 to-violet-500/10 border-purple-400/35 text-purple-300",
-};
-
 export const Skills = () => {
   const [selected, setSelected] = useState("All");
 
-  const visibleCategories =
+  const visible =
     selected === "All"
       ? skillCategories
       : skillCategories.filter((c) => c.title === selected);
 
-  const handle3DSelect = (title) => {
-    setSelected((prev) => (prev === title ? "All" : title));
-  };
-
   return (
     <section
       id="skills"
-      className="w-full py-24 sm:py-32 relative"
+      className="w-full py-14 sm:py-16 border-b border-slate-800/80"
     >
-      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
-        <MotionSection>
-          <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-8">
-            <SectionHeading
-              kicker="02 · 3D Technical Matrix"
-              title="Interactive 3D Stack & Capabilities"
-              subtitle="Hover and click the rotating 3D objects below—or filter categories—to inspect technologies including Docker, CI/CD Pipelines, and AWS."
-            />
-
-            <div className="flex flex-wrap gap-2">
-              {["All", ...skillCategories.map((c) => c.title)].map((tab) => {
-                const active = selected === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setSelected(tab)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                      active
-                        ? "bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-lg shadow-blue-600/25"
-                        : "glass-panel border border-white/15 text-slate-200 hover:border-sky-400/45 hover:text-white"
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                );
-              })}
-            </div>
+      <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5 mb-8">
+          <div>
+            <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-blue-400">
+              Technical Skills
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1.5">
+              Stack &amp; Capabilities
+            </h2>
           </div>
 
-          {/* Interactive 3D WebGL Cubes / Spheres / Octahedrons Stage */}
-          <div className="mb-8">
-            <Skills3DCanvas
-              categories={skillCategories}
-              selectedTitle={selected}
-              onSelectCategory={handle3DSelect}
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {visibleCategories.map((category) => {
-              const Icon = iconMap[category.title] || Code2;
-              const badgeClasses = accentMap[category.accent] || accentMap.blue;
-
+          <div className="flex flex-wrap gap-2">
+            {["All", ...skillCategories.map((c) => c.title)].map((tab) => {
+              const active = selected === tab;
               return (
-                <TiltCard
-                  key={category.title}
-                  className="glass-panel border border-white/15 p-6 sm:p-7 hover:border-sky-400/40 transition-colors"
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setSelected(tab)}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                    active
+                      ? "bg-blue-600 text-white"
+                      : "bg-[#111622] border border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white"
+                  }`}
                 >
-                  <div className="flex items-center gap-3.5 mb-3">
-                    <div
-                      className={`w-11 h-11 rounded-xl bg-gradient-to-br border flex items-center justify-center ${badgeClasses}`}
-                    >
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-lg font-display font-bold text-white">
-                      {category.title}
-                    </h3>
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-slate-300 mb-5 leading-relaxed">
-                    {category.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {category.items.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#03050c]/85 text-slate-100 border border-white/10 hover:border-sky-400/45 transition-colors"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </TiltCard>
+                  {tab}
+                </button>
               );
             })}
           </div>
-        </MotionSection>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          {visible.map((category) => {
+            const Icon = iconMap[category.title] || Code2;
+            return (
+              <div
+                key={category.title}
+                className="rounded-xl surface-card border border-slate-800 p-6"
+              >
+                <div className="flex items-center gap-3 mb-2.5">
+                  <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/25 text-blue-400 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-base font-semibold text-white">
+                    {category.title}
+                  </h3>
+                </div>
+
+                <p className="text-xs text-slate-400 mb-4 leading-relaxed">
+                  {category.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {category.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-[#0b0f17] text-slate-200 border border-slate-800"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -6,49 +6,34 @@
   }
 
   html {
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    scroll-padding-top: 5.5rem;
-    background-color: #03050c;
-  }
-
-  h1,
-  h2,
-  h3,
-  .font-display {
-    font-family: "Space Grotesk", system-ui, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    scroll-padding-top: 5rem;
+    background-color: #0b0f17;
   }
 
   .font-mono-code {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #03050c;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #2563eb, #7c3aed);
-    border-radius: 9999px;
-  }
 }
 
-.bg-cyber-grid {
-  background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 92, 246, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
+.hero-glow {
+  background:
+    radial-gradient(55% 50% at 78% 35%, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0) 70%),
+    radial-gradient(45% 45% at 18% 20%, rgba(37, 99, 235, 0.08) 0%, rgba(37, 99, 235, 0) 70%);
 }
 
-.glass-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(13, 19, 38, 0.72) 0%,
-    rgba(7, 11, 24, 0.85) 100%
-  );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+.surface-card {
+  background: linear-gradient(160deg, rgba(19, 25, 39, 0.96) 0%, rgba(15, 20, 32, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 10px 28px -12px rgba(0, 0, 0, 0.65);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.surface-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow:
+    inset 0 1px 0 0 rgba(96, 165, 250, 0.12),
+    0 16px 34px -14px rgba(37, 99, 235, 0.25);
 }

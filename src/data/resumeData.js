@@ -17,7 +17,7 @@ export const profile = {
   highlights: [
     { label: "Current Role", value: "Software Engineer I" },
     { label: "Core Stack", value: "Vue.js · Node.js · SQL" },
-    { label: "Smart TV", value: "Android TV · webOS · Tizen" },
+    { label: "Cloud & DevOps", value: "AWS · Docker · CI/CD" },
     { label: "Integrations", value: "Razorpay · eKYC · Claude AI" },
   ],
 };
